@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="desertSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8f1e5"/>
+      <stop offset="48%" stop-color="#f1e1c8"/>
+      <stop offset="80%" stop-color="#e7c69d"/>
+      <stop offset="100%" stop-color="#d8a878"/>
+    </linearGradient>
+    <radialGradient id="desertSunGlow" cx="76%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#fffdf7" stop-opacity="0.95"/>
+      <stop offset="32%" stop-color="#fce8c5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#e7c69d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="duneFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#deb384"/>
+      <stop offset="100%" stop-color="#ca9461"/>
+    </linearGradient>
+    <linearGradient id="duneMidLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3b684"/>
+      <stop offset="100%" stop-color="#c98b54"/>
+    </linearGradient>
+    <linearGradient id="duneMidShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a86234"/>
+      <stop offset="100%" stop-color="#874822"/>
+    </linearGradient>
+    <linearGradient id="duneNearLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d69a62"/>
+      <stop offset="100%" stop-color="#b8733d"/>
+    </linearGradient>
+    <linearGradient id="duneNearShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#965027"/>
+      <stop offset="100%" stop-color="#6e3618"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#desertSky)"/>
+  <rect width="1600" height="900" fill="url(#desertSunGlow)"/>
+
+  <!-- Serene pale desert sun & atmospheric rings -->
+  <circle cx="1220" cy="200" r="64" fill="#fffaf0" opacity="0.92"/>
+  <circle cx="1220" cy="200" r="108" fill="none" stroke="#c87b42" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="1220" cy="200" r="165" fill="none" stroke="#c87b42" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 10"/>
+
+  <!-- Distant hazy dune ridge -->
+  <path d="M 0 648 Q 280 582, 595 628 Q 920 676, 1265 592 Q 1445 552, 1600 598 L 1600 900 L 0 900 Z" fill="url(#duneFar)" opacity="0.88"/>
+
+  <!-- Mid sculptural dune (sunlit face + sharp shadow slip-face) -->
+  <path d="M 0 688 Q 225 628, 430 662 Q 675 702, 955 645 Q 1245 588, 1600 662 L 1600 900 L 0 900 Z" fill="url(#duneMidLight)"/>
+  <!-- Shadow slip-face along right-hand ridge -->
+  <path d="M 430 662 C 385 696, 330 742, 260 792 L 620 820 Q 520 715, 430 662 Z" fill="url(#duneMidShadow)" opacity="0.46"/>
+  <path d="M 1185 618 C 1135 662, 1085 716, 1035 785 L 1540 825 Q 1345 680, 1185 618 Z" fill="url(#duneMidShadow)" opacity="0.48"/>
+
+  <!-- Poetic tiny silhouette of lone traveler standing on distant dune crest -->
+  <g transform="translate(242, 643)" fill="#5c2e16" opacity="0.76">
+    <circle cx="0" cy="-14" r="2.6"/>
+    <path d="M -2.5 -11 L 2.5 -11 L 4 2 L 1.2 12 L -0.5 2 L -2.2 12 L -4 2 Z"/>
+    <!-- Subtle long afternoon shadow along the ridge -->
+    <ellipse cx="-14" cy="12" rx="14" ry="1.8" fill="#5c2e16" fill-opacity="0.34"/>
+  </g>
+
+  <!-- Sweeping foreground dunes -->
+  <path d="M 0 742 Q 340 688, 695 752 Q 1080 820, 1600 716 L 1600 900 L 0 900 Z" fill="url(#duneNearLight)"/>
+  <path d="M 0 742 Q 210 738, 430 818 L 620 900 L 0 900 Z" fill="url(#duneNearShadow)" opacity="0.44"/>
+  <path d="M 1600 716 Q 1380 760, 1190 838 L 1060 900 L 1600 900 Z" fill="url(#duneNearShadow)" opacity="0.52"/>
+
+  <!-- Wind-carved sand ripple lines -->
+  <g><path d="M 40 778 Q 380 764, 760 782 T 1540 772" fill="none" stroke="#8a4b26" stroke-opacity="0.130" stroke-width="1.2"/><path d="M 70 795 Q 400 781, 770 799 T 1525 789" fill="none" stroke="#8a4b26" stroke-opacity="0.120" stroke-width="1.2"/><path d="M 100 812 Q 420 798, 780 816 T 1510 806" fill="none" stroke="#8a4b26" stroke-opacity="0.110" stroke-width="1.2"/><path d="M 130 829 Q 440 815, 790 833 T 1495 823" fill="none" stroke="#8a4b26" stroke-opacity="0.100" stroke-width="1.2"/><path d="M 160 846 Q 460 832, 800 850 T 1480 840" fill="none" stroke="#8a4b26" stroke-opacity="0.090" stroke-width="1.2"/><path d="M 190 863 Q 480 849, 810 867 T 1465 857" fill="none" stroke="#8a4b26" stroke-opacity="0.080" stroke-width="1.2"/><path d="M 220 880 Q 500 866, 820 884 T 1450 874" fill="none" stroke="#8a4b26" stroke-opacity="0.070" stroke-width="1.2"/></g>
+</svg>

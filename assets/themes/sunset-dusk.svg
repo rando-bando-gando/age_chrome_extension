@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="duskSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11081c"/>
+      <stop offset="30%" stop-color="#271134"/>
+      <stop offset="56%" stop-color="#5d2045"/>
+      <stop offset="74%" stop-color="#a83f4d"/>
+      <stop offset="86%" stop-color="#e37c4d"/>
+      <stop offset="100%" stop-color="#f7be76"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="71%" cy="70%" r="44%">
+      <stop offset="0%" stop-color="#ffe09e" stop-opacity="0.86"/>
+      <stop offset="22%" stop-color="#ff9f5a" stop-opacity="0.44"/>
+      <stop offset="58%" stop-color="#c4425c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#271134" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunDisk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff4cc"/>
+      <stop offset="65%" stop-color="#ffbf70"/>
+      <stop offset="100%" stop-color="#f27a4b"/>
+    </linearGradient>
+    <linearGradient id="lakeWater" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e1d3b"/>
+      <stop offset="45%" stop-color="#280f29"/>
+      <stop offset="100%" stop-color="#120718"/>
+    </linearGradient>
+    <style>
+      .birds-glide { animation: glide 32s ease-in-out infinite alternate; }
+      @keyframes glide {
+        from { transform: translate(0px, 0px); }
+        to { transform: translate(28px, -10px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .birds-glide { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#duskSky)"/>
+  <rect width="1600" height="900" fill="url(#sunGlow)"/>
+
+  <!-- Delicate twilight clouds -->
+  <g fill="#ffb88c" fill-opacity="0.12">
+    <path d="M 110 260 Q 250 232, 395 256 Q 485 244, 560 264 Q 335 280, 110 260 Z"/>
+    <path d="M 980 315 Q 1140 288, 1295 312 Q 1400 298, 1510 318 Q 1245 335, 980 315 Z"/>
+    <path d="M 540 185 Q 670 166, 800 182 Q 890 174, 960 189 Q 750 198, 540 185 Z" fill-opacity="0.08"/>
+  </g>
+
+  <!-- Rule-of-thirds setting sun resting near the horizon -->
+  <circle cx="1140" cy="642" r="96" fill="url(#sunDisk)" opacity="0.92"/>
+  <circle cx="1140" cy="642" r="144" fill="none" stroke="#ffd89c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Migrating birds -->
+  <g class="birds-glide">
+    <path d="M 238.2 302.2 Q 247.7 290.6, 255.0 299.1 Q 262.4 290.6, 271.8 302.2" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="2.2" stroke-linecap="round"/><path d="M 283.3 283.7 Q 291.6 273.6, 298.0 280.9 Q 304.4 273.6, 312.7 283.7" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.9" stroke-linecap="round"/><path d="M 324.6 305.4 Q 332.1 296.1, 338.0 302.8 Q 343.9 296.1, 351.4 305.4" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round"/><path d="M 361.5 271.1 Q 368.5 262.5, 374.0 268.8 Q 379.5 262.5, 386.5 271.1" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.6" stroke-linecap="round"/><path d="M 402.8 290.8 Q 409.1 283.1, 414.0 288.7 Q 418.9 283.1, 425.2 290.8" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.5" stroke-linecap="round"/><path d="M 194.9 325.3 Q 202.3 316.3, 208.0 322.8 Q 213.7 316.3, 221.1 325.3" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.7" stroke-linecap="round"/><path d="M 442.4 274.4 Q 447.8 267.8, 452.0 272.6 Q 456.2 267.8, 461.6 274.4" fill="none" stroke="#18081e" stroke-opacity="0.82" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layered receding mountain silhouettes -->
+  <path d="M 0 668 Q 195 595, 395 642 Q 585 578, 790 658 L 1015 668 Q 1185 628, 1345 642 Q 1485 604, 1600 656 L 1600 755 L 0 755 Z" fill="#6d2647" fill-opacity="0.72"/>
+  <path d="M 0 698 Q 160 638, 345 684 Q 515 644, 695 712 L 1025 718 Q 1235 668, 1395 692 Q 1505 654, 1600 694 L 1600 760 L 0 760 Z" fill="#3f1636"/>
+
+  <!-- Tranquil twilight lake reflecting the setting sun -->
+  <rect x="0" y="738" width="1600" height="162" fill="url(#lakeWater)"/>
+  <g><rect x="1010.0" y="748.0" width="260.0" height="2.6" rx="1.5" fill="#ffd28a" fill-opacity="0.62"/><rect x="1018.5" y="758.5" width="243.0" height="2.5" rx="1.5" fill="#ffd28a" fill-opacity="0.58"/><rect x="1027.0" y="769.0" width="226.0" height="2.4" rx="1.5" fill="#ffd28a" fill-opacity="0.54"/><rect x="1035.5" y="779.5" width="209.0" height="2.3" rx="1.5" fill="#ffd28a" fill-opacity="0.51"/><rect x="1044.0" y="790.0" width="192.0" height="2.2" rx="1.5" fill="#ffd28a" fill-opacity="0.47"/><rect x="1052.5" y="800.5" width="175.0" height="2.1" rx="1.5" fill="#ffd28a" fill-opacity="0.43"/><rect x="1061.0" y="811.0" width="158.0" height="2.0" rx="1.5" fill="#ffd28a" fill-opacity="0.39"/><rect x="1069.5" y="821.5" width="141.0" height="1.9" rx="1.5" fill="#ffd28a" fill-opacity="0.35"/><rect x="1078.0" y="832.0" width="124.0" height="1.8" rx="1.5" fill="#ffd28a" fill-opacity="0.32"/><rect x="1086.5" y="842.5" width="107.0" height="1.7" rx="1.5" fill="#ffd28a" fill-opacity="0.28"/><rect x="1095.0" y="853.0" width="90.0" height="1.6" rx="1.5" fill="#ffd28a" fill-opacity="0.24"/><rect x="1103.5" y="863.5" width="73.0" height="1.5" rx="1.5" fill="#ffd28a" fill-opacity="0.20"/><rect x="1112.0" y="874.0" width="56.0" height="1.4" rx="1.5" fill="#ffd28a" fill-opacity="0.16"/></g>
+
+  <!-- Deep foreground shoreline hills framing the left & right edges -->
+  <path d="M 0 712 Q 250 714, 495 782 L 645 814 L 0 842 Z" fill="#1b0a22"/>
+  <path d="M 1600 724 Q 1445 734, 1315 792 L 1220 820 L 1600 844 Z" fill="#1b0a22"/>
+  <path d="M 0 835 Q 260 806, 520 865 L 0 900 Z" fill="#120618"/>
+  <path d="M 1600 834 Q 1410 810, 1245 870 L 1600 900 Z" fill="#120618"/>
+</svg>

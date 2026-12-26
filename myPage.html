@@ -1,118 +1,176 @@
 <!doctype html>
-
-<html lang="en">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="utf-8">
-
-  <title>Work theme</title>
-  <meta name="description" content="The HTML5 Herald">
-  <meta name="author" content="SitePoint">
-
-  <link rel="stylesheet" href="bootstrap.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab — Existence</title>
+  <meta name="description" content="Displays your live age in real time on every new tab.">
+  <link rel="icon" href="icons/icon-48.png" type="image/png">
   <link rel="stylesheet" href="custom.css">
-	
-	<script src="setBDate.js" ></script>
-
+  <script src="setBDate.js" defer></script>
 </head>
 
-<body class="pattern1">
-  <div class="container-fluid">
-    <div class="row" style="min-height: 300px;">
-      <div class="col-lg-6">
-
-      </div>
-
-      <div class="col-lg-6">
-        <!--<ul>-->
-          <!--<li>-->
-            <!--Its not the smartest people who achieve success. Its the people who procrastinate less, make fewer excuses as they take actions everyday towards the goals they want to achieve.-->
-          <!--</li>-->
-          <!--<li>Not making a decision is a decision</li>-->
-          <!--<li>Working hard for the sake of working hard is stupid. Working hard to win the race or something similar</li>-->
-          <!--<li>Happiness is removing pain points, not adding pleasure</li>-->
-          <!--<li>Hard choices - easy life. Easy choices - hard life</li>-->
-        <!--</ul>-->
-      </div>
-
-    </div>
-
+<body>
+  <!-- Full-bleed crossfading fine-art SVG backdrop -->
+  <div class="bg-scene" aria-hidden="true">
+    <img id="theme-bg-a" class="bg-artwork is-active" src="assets/themes/obsidian.svg" alt="">
+    <img id="theme-bg-b" class="bg-artwork" alt="">
+    <div class="bg-scrim"></div>
   </div>
 
-  <div class="row">
-    <div class="col-lg-12 text-center">
+  <main class="stage">
+    <!-- Onboarding / Edit Profile Form -->
+    <section id="form-section" class="surface-card form-card" aria-labelledby="form-heading" hidden>
+      <header class="form-header">
+        <p class="eyebrow">EXISTENCE</p>
+        <h1 id="form-heading">Begin your live counter</h1>
+        <p class="form-subtitle">Enter your name and birth date. Everything stays private in your browser.</p>
+      </header>
 
-      <div id="form" class="counter-container" style="display: none">
-        <h1>HELLO, please enter the following details</h1>
-
-        <div  class="col-lg-4 col-lg-offset-4">
-          <form>
-            <div class="form-group">
-              <label for="name">Name</label>
-              <input class="form-control" id="name" maxlength="20" placeholder="John">
-            </div>
-
-            <div class="form-group">
-              <label for="year">Birth year</label>
-              <input type="number" class="form-control" id="year" maxlength="4" placeholder="1990">
-            </div>
-
-            <div class="form-group">
-              <label for="month">Birth month</label>
-              <input type="number" class="form-control" id="month" maxlength="2" placeholder="8">
-            </div>
-
-            <div class="form-group">
-              <label for="day">Birth day</label>
-              <input type="number" class="form-control" id="day" maxlength="2" placeholder="9">
-            </div>
-
-            <div class="form-group">
-              <input type="submit" id="setBDate" class="btn btn-lg btn-primary" value="Submit"/>
-            </div>
-          </form>
+      <form id="birth-form" class="birth-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            maxlength="40"
+            autocomplete="given-name"
+            placeholder="Alex"
+            required
+          >
         </div>
-      </div>
 
-      <div id="age" class="counter-container" style="display: none;">
-        <h1 id="title">Tick tack</h1>
-
-        <div id="age1">
-          <div class="row counter">
-            <div id="years" class="col-lg-1 col-lg-offset-2"></div>
-            <div id="days" class="col-lg-2 col-lg-offset-1"></div>
-            <div id="seconds" class="col-lg-2 col-lg-offset-1"></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="birth-date">Birth date</label>
+            <input
+              type="date"
+              id="birth-date"
+              name="birthDate"
+              required
+            >
           </div>
 
-          <div class="row counter-names">
-            <div class="col-lg-1 col-lg-offset-2">
-              YEARS
-            </div>
-
-            <div class="col-lg-2 col-lg-offset-1">
-              DAYS
-            </div>
-
-            <div class="col-lg-2 col-lg-offset-1">
-              SECONDS
-            </div>
+          <div class="field">
+            <label for="birth-time">Birth time <span class="label-optional">(optional)</span></label>
+            <input
+              type="time"
+              id="birth-time"
+              name="birthTime"
+            >
           </div>
         </div>
 
-        <div id="age2" class="counter" style="text-align: center"></div>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite" hidden></p>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-birth" class="btn btn-primary">Start counter</button>
+          <button type="button" id="cancel-edit" class="btn btn-ghost" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Live Age Counter -->
+    <section id="age-section" class="age-stage" aria-label="Live age counter" hidden>
+      <header class="age-header">
+        <p id="theme-motif" class="motif-eyebrow">CELESTIAL HOROLOGY</p>
+        <h1 id="greeting" class="greeting">Tick tack</h1>
+        <div class="accent-divider" aria-hidden="true"></div>
+      </header>
+
+      <!-- Mode 1: Years / Days / Seconds breakdown -->
+      <div id="mode-breakdown" class="counter-breakdown" aria-live="off">
+        <div class="metric-grid">
+          <div class="metric">
+            <span id="years" class="metric-value">0</span>
+            <span class="metric-label">Years</span>
+          </div>
+          <div class="metric metric-bordered">
+            <span id="days" class="metric-value">0</span>
+            <span class="metric-label">Days</span>
+          </div>
+          <div class="metric metric-wide metric-bordered">
+            <span id="seconds" class="metric-value">0.0</span>
+            <span class="metric-label">Seconds today</span>
+          </div>
+        </div>
+
+        <div class="year-progress" aria-label="Current year of life progress">
+          <div class="progress-track" role="progressbar" id="year-progress-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="year-progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="year-progress-pct">0.0% of current year</span>
+            <span id="next-birthday-countdown"></span>
+          </div>
+        </div>
       </div>
 
+      <!-- Mode 2: Precision decimal age -->
+      <div id="mode-decimal" class="counter-decimal" aria-live="off" hidden>
+        <div class="decimal-readout">
+          <span id="decimal-int" class="decimal-int">0</span><span id="decimal-frac" class="decimal-frac">.000000000</span>
+        </div>
+        <p class="metric-label decimal-label">Years alive</p>
+      </div>
+
+      <!-- Curated Reflection Quote -->
+      <button type="button" id="quote-btn" class="quote-btn" title="Click for another reflection">
+        <span id="quote-text" class="quote-text"></span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Gallery Theme Picker Panel -->
+  <aside id="theme-panel" class="surface-card theme-panel" role="dialog" aria-labelledby="theme-panel-title" hidden>
+    <div class="theme-panel-header">
+      <div>
+        <h2 id="theme-panel-title">Themes</h2>
+        <p class="theme-panel-subtitle">10 illustrated scenes of time passing</p>
+      </div>
+      <button type="button" id="close-theme-panel" class="icon-btn" aria-label="Close theme picker">
+        <span aria-hidden="true">&times;</span>
+      </button>
     </div>
-  </div>
+    <div id="theme-grid" class="theme-grid" role="group" aria-label="Available themes"></div>
+  </aside>
 
-  <div class="button-background">
-    <button id="background" class="btn btn-info">Rand. background</button>
-  </div>
+  <!-- Floating Controls Dock -->
+  <footer class="controls-dock" aria-label="Page controls">
+    <div class="dock-group">
+      <button type="button" id="theme-picker-btn" class="btn btn-pill btn-theme-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="theme-panel">
+        <span class="trigger-thumb-wrap" aria-hidden="true">
+          <img id="current-theme-thumb" class="trigger-thumb" src="assets/themes/obsidian.svg" alt="">
+        </span>
+        <span id="current-theme-name">Obsidian Carbon</span>
+      </button>
+      <button type="button" id="random-theme-btn" class="btn btn-pill" title="Switch to a random theme (Shortcut: R)">
+        Shuffle
+      </button>
+    </div>
 
-  <div id="options" style="display: none" class="button-clear">
-    <button id="toggle" class="btn btn-warning">Toggle</button>
-    <button id="clear" class="btn btn-default">Reset</button>
-  </div>
+    <div id="age-controls" class="dock-group" hidden>
+      <button type="button" id="toggle-mode-btn" class="btn btn-pill" title="Switch display mode (Shortcut: T)">
+        Decimal view
+      </button>
+      <button type="button" id="edit-profile-btn" class="btn btn-pill" title="Edit name or birth date">
+        Edit
+      </button>
+      <button type="button" id="reset-btn" class="btn btn-pill btn-danger-subtle" title="Clear saved details">
+        Reset
+      </button>
+    </div>
+  </footer>
 
-  
+  <!-- Accessible Reset Confirmation Dialog -->
+  <dialog id="reset-dialog" class="surface-card confirm-dialog" aria-labelledby="reset-dialog-title">
+    <h2 id="reset-dialog-title">Reset your profile?</h2>
+    <p class="confirm-body">This clears your saved name and birth date so you can enter new details. Your selected theme will be kept.</p>
+    <div class="confirm-actions">
+      <button type="button" id="cancel-reset" class="btn btn-ghost">Cancel</button>
+      <button type="button" id="confirm-reset" class="btn btn-danger">Reset</button>
+    </div>
+  </dialog>
 </body>
 </html>
